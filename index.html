@@ -58,8 +58,23 @@ mark{background:linear-gradient(transparent 32%,#f6dd8f 32% 86%,transparent 86%)
 .oval:nth-child(2) img{object-position:center 86%;transform:scale(1.36)}
 #cherryfold .scribble{position:absolute;top:43%;font-size:min(8vw,14svh)}
 .dark .cta{background:var(--ivory);color:var(--ink)}.dark .cta:hover{background:var(--sun)}
-.tabs{display:grid;text-align:left;gap:12px;width:100%;margin-top:24px}.tabs button{text-align:left;font:clamp(26px,3.6vw,72px)/1.1 Type,Georgia;letter-spacing:-.03em;padding:9px 0;border-bottom:1px solid #ffffff40}
-.tabs [aria-pressed=true]{color:var(--sun);font-style:italic}
+.menu{width:min(100%,530px);display:grid;gap:0}
+.menu h2{font-size:clamp(52px,min(6.2vw,10vh),102px);margin:0 0 14px}
+.menu h3{font:600 11px/1.4 Arial;text-transform:uppercase;letter-spacing:.17em;margin-bottom:12px}
+.menu .entry{display:grid;gap:5px;text-align:left;border-top:1px solid #15295150;padding:clamp(11px,1.9vh,22px) 0;transition:translate .3s}
+.dark .entry{border-color:#fff9e650}
+.entry .line,.timing{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.entry strong{font:400 clamp(24px,2.25vw,38px)/1.04 Type,Georgia;letter-spacing:-.035em}
+.entry b,.timing{font:13px/1.35 Arial;white-space:nowrap}
+.entry .detail{font:clamp(16px,1.35vw,21px)/1.18 Type,Georgia}
+.timing{font-size:12px;letter-spacing:.04em}
+.dark .timing,.dark .entry b{color:var(--sun)}
+.entry:hover{text-decoration:none;translate:4px 0}
+.entry:hover strong,.entry:focus-visible strong{text-decoration:underline;text-decoration-thickness:1px}
+.menu a{justify-self:start;font:italic 18px Georgia;padding:6px 0}
+#selection{font:22px/1.2 Type,Georgia}
+@media(max-width:760px){.menu h2{font-size:54px}.menu .entry{padding:16px 0}.entry .detail{font-size:18px}.entry strong{font-size:26px}}
+
 ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-bottom:1px solid #1221432b;font-size:clamp(15px,1.15vw,20px)}
 li:before{content:"✦";color:#846827;padding-right:10px}
 #how .paper:first-child,#mail .paper:first-child{background:radial-gradient(#ccdeda 12%,transparent 13%) 0 0/32px 32px,#f9f2dd}
@@ -104,7 +119,7 @@ header.bar{background:var(--ivory);color:var(--ink)}
 .oval{width:min(65vw,310px)}#cherryfold .scribble{font-size:15vw}
 footer.bar>*{color:inherit}footer.bar{font-size:13px}.colophon{font-size:10px}.next{font-size:18px}
 .bar .lit,.bar .dim{color:inherit}
-.tabs{gap:0;margin-top:8px}.tabs button{font-size:28px}
+
 .letter{padding:6%}.letter p{font-size:21px}#mail .letter{padding:8%;width:95%}
 h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 }
@@ -120,7 +135,7 @@ h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 <body><main>
 <header class="bar"><nav><a class="vol" href="#home">Lilje Studio</a><a href="#work">Portfolio</a><a href="#services">Services</a></nav><nav><a href="#how">How to order</a><a href="#mail">Newsletter & contact</a></nav></header>
 <section id="home" class="spread live"><div class="paper dark">
-<h1>Lilje<span>Studio</span></h1><p class="tag">Websites, presentations<br> &amp; stories for small businesses.</p>
+<h1>Lilje<span>Studio</span></h1><p class="tag">Websites, presentations<br> &amp; data for small businesses.</p>
 </div><div class="paper dark">
 <a class="plate" href="#work" aria-label="Open the portfolio"><img src="./lilies.webp" alt="White lilies in silver light">
 <svg class="ring" viewBox="0 0 500 335" aria-hidden="true"><defs><path id="arc" d="M 23,78 Q 110,-14 248,-16"/><path id="under" d="M 293,369 Q 451,347 511,245"/></defs><text><textPath href="#arc" startOffset="8%">Selected</textPath></text><text><textPath href="#under" startOffset="25%">Works</textPath></text></svg><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i></a>
@@ -135,7 +150,7 @@ h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 <div class="paper"><article class="card"><small class="eyebrow">Storefront · Concept project</small><h3>A coffee run, planned<br>before you leave.</h3><p>Pick up a bag of beans, add a latte and choose a time at the counter. The menu leads straight into a sample order, with a receipt you can revisit in the same tab.</p><p>Daybird is a fictional roastery. Try the checkout without spending a cent.</p><a class="cta" href="./daybird.html">Explore Daybird</a><a href="#services">See web design services</a></article></div></section>
 <section class="spread" id="cherryfold"><div class="paper"><div class="oval"><img src="./cherry.webp" alt="Buttercream and cherries"></div><div class="oval"><img src="./cherry.webp" alt=""></div><div class="scribble">Cherryfold</div></div>
 <div class="paper dark"><article class="card"><small class="eyebrow">Price estimator · Concept project</small><h3>How much for a heart cake?</h3><p>A little menu for a familiar question. Pick a size and flavor to see the starting price, then add a date and a few words for the icing.</p><p>Copy the finished inquiry into a message. The baker confirms the details and final price.</p><a class="cta" href="./cherryfold.html">Try the calculator</a><a href="#services">See web design services</a></article></div></section>
-<section class="spread" id="services"><div class="paper dark"><div class="card"><h2>Services</h2><div class="tabs"><button>Web Design</button><button>Deck Design</button><button>Content Starter</button></div></div></div><div class="paper"><article class="card" aria-live="polite" id="offer"></article></div></section>
+<section class="spread" id="services"><div class="paper dark"><div class="menu"><h2>Services</h2><h3>Design &amp; digital</h3><button class="ask entry" data-index="0"><span class="line"><strong>Interactive Website</strong><b>From $49</b></span><span class="detail">Give customers a menu they can explore or a quote calculator they can try.</span><span class="timing">Est. 1 to 3 days <span aria-hidden="true">↗</span></span></button><button class="ask entry" data-index="1"><span class="line"><strong>Presentation Redesign</strong><b>From $25</b></span><span class="detail">Turn a rough deck into six clear slides for your next pitch.</span><span class="timing">Est. 2 to 4 hours <span aria-hidden="true">↗</span></span></button><button class="ask entry" data-index="2"><span class="line"><strong>PDF Formatting</strong><b>From $10</b></span><span class="detail">Turn a text PDF into a tidy, editable document.</span><span class="timing">Est. 1 hour <span aria-hidden="true">↗</span></span></button><a href="#work">Explore our web projects</a></div></div><div class="paper"><div class="menu"><h2>Studio desk</h2><h3>Data &amp; research</h3><button class="ask entry" data-index="3"><span class="line"><strong>Spreadsheet Cleanup</strong><b>From $15</b></span><span class="detail">Sort out duplicate rows, mixed dates and inconsistent names.</span><span class="timing">Est. 1 to 2 hours <span aria-hidden="true">↗</span></span></button><button class="ask entry" data-index="4"><span class="line"><strong>Data Visualization</strong><b>From $30</b></span><span class="detail">See what changed in your sales with a one page visual report.</span><span class="timing">Est. 2 to 4 hours <span aria-hidden="true">↗</span></span></button><button class="ask entry" data-index="5"><span class="line"><strong>Business Research</strong><b>From $25</b></span><span class="detail">Compare competitors, their offers and public prices in one place.</span><span class="timing">Est. 3 to 5 hours <span aria-hidden="true">↗</span></span></button><a href="./Daybird_Weekly_Sales.pdf" target="_blank" rel="noopener">View a sample sales report ↗</a></div></div></section>
 <section class="spread" id="how"><div class="paper"><div class="letter"><img src="./lilies.webp" alt="White lilies"><p>Start with a rough idea, a date, or a question. We’ll work out the details together.</p></div></div><div class="paper"><article class="card"><h2>How to order</h2>
 <p><b>01 &nbsp; Send your brief</b>Choose a service and tell us about your audience, budget and preferred date.</p>
 <p><b>02 &nbsp; Agree on the details</b>We’ll email you a scope, fee, payment terms and delivery date. Work begins once we agree and receive your materials.</p>
@@ -145,12 +160,11 @@ h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 <footer class="bar"><div></div><div></div></footer>
 </main>
 <dialog id="order" aria-label="Start a project"><h3>Start a project</h3><button class="close" aria-label="Close">×</button>
-<div id="intro"><p>Sending a brief is free and won’t reserve a spot. We’ll confirm the scope, fee and delivery date by email before work begins.</p><p>We’ll keep your email and brief to respond to your request. Please leave out sensitive information. The newsletter is optional.</p><button class="cta" id="go">Write your brief</button></div>
-<form data-route="request" hidden><label>Your email<input type="email" required name="email" autocomplete="email" maxlength="254"></label><label>Service<select name="service"><option value="Web Launch">Web Design</option><option>Deck Design</option><option>Content Starter</option></select></label><label>Project brief<textarea name="brief" required rows="3" maxlength="3000" placeholder="What would you like to make, and who will see it?"></textarea></label><div class="row"><label>Budget in USD (optional)<input name="budget" maxlength="90"></label><label>Preferred date (optional)<input type="date" name="deadline"></label></div><label><input name="news" value="yes" type="checkbox"> Send me occasional letters from Lilje Studio.</label><button class="cta">Send brief</button><output role="status"></output></form><p id="receipt" hidden>Thank you for sharing your brief. We’ll be in touch by email.</p></dialog>
+<div id="intro"><p id="selection"></p><p id="scope"></p><p>Sending a brief is free and won’t reserve a spot. We’ll confirm the scope, fee and delivery date by email before work begins.</p><p>We’ll keep your email and brief to respond to your request. Please leave out sensitive information. The newsletter is optional.</p><button class="cta" id="go">Write your brief</button></div>
+<form data-route="request" hidden><label>Your email<input type="email" required name="email" autocomplete="email" maxlength="254"></label><label>Service<select name="service"><option>Interactive Website</option><option>Presentation Redesign</option><option>PDF Formatting</option><option>Spreadsheet Cleanup</option><option>Data Visualization</option><option>Business Research</option><option>Content Starter</option></select></label><label>Project brief<textarea name="brief" required rows="3" maxlength="3000" placeholder="What would you like to make, and who will see it?"></textarea></label><div class="row"><label>Budget in USD (optional)<input name="budget" maxlength="90"></label><label>Preferred date (optional)<input type="date" name="deadline"></label></div><label><input name="news" value="yes" type="checkbox"> Send me occasional letters from Lilje Studio.</label><button class="cta">Send brief</button><output role="status"></output></form><p id="receipt" hidden>Thank you for sharing your brief. We’ll be in touch by email.</p></dialog>
 <script>
-const offers=[['49','One menu with up to three sizes and three flavors','Editable prices, source files and a setup guide','One revision. Hosting, domain and installation excluded.'],['5.42','Up to six slides, redesigned','You supply the text and images','An editable presentation file','One round of revisions'],['4.07','A video script lasting 15 to 30 seconds','A storyboard, shot list and social caption','Filming and editing are excluded','One round of revisions']]
-const notes=['Custom websites and price calculators. Our bakery pilot lets guests estimate a cake before they inquire.','We shape your slides around the questions a potential sponsor will ask.','A short film begins on paper. We plan the scenes, words and camera shots for your shoot.']
-const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pages=all('.spread'),tabs=all('.tabs button'),modal=q('dialog'),brief=q('#order form'),mail=q('#mail form')
+const catalog=[["Interactive Website",49,"1 to 3 days","Give customers a menu they can explore or a quote calculator they can try.","One interactive page, one revision, source files and a setup guide. Hosting, domain and installation are separate."],["Presentation Redesign",25,"2 to 4 hours","Turn a rough deck into six clear slides for your next pitch.","Up to six editable slides using your copy and images, with one revision."],["PDF Formatting",10,"1 hour","Turn a text PDF into a tidy, editable document.","Up to five text pages with consistent headings, margins and spacing. Scans and complex tables need a separate quote."],["Spreadsheet Cleanup",15,"1 to 2 hours","Sort out duplicate rows, mixed dates and inconsistent names.","One Excel or Google Sheets tab with up to 500 rows. You get a cleaned copy and a list of changes."],["Data Visualization",30,"2 to 4 hours","See what changed in your sales with a one page visual report.","One clean dataset, up to three charts and a short summary in PDF format."],["Business Research",25,"3 to 5 hours","Compare competitors, their offers and public prices in one place.","Up to five businesses in one market, with source links and a short comparison table."]]
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pages=all('.spread'),modal=q('dialog'),brief=q('#order form'),mail=q('#mail form')
 let current=0,service=0
 const names=['Cover','Portfolio','Daybird','Cherryfold','Services','How to order','Letters & contact']
 function show(){
@@ -190,14 +204,15 @@ let touch
 document.addEventListener('touchstart',e=>{touch=!e.target.closest('dialog,form,details,button,a,input')?e.touches[0]:null},{passive:true})
 document.addEventListener('touchend',e=>{if(!touch)return;let t=e.changedTouches[0],dx=touch.clientX-t.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>1.6*Math.abs(touch.clientY-t.clientY))visit(current+Math.sign(dx));touch=null})
 document.addEventListener('keydown',e=>{if(modal.open||e.target.closest('form,details')||e.altKey||e.metaKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();visit(current+(e.key==='ArrowLeft'?-1:1))}})
-function offer(i){
- service=i;tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===i))
- const [price,...items]=offers[i]
- q('#offer').innerHTML='<div class="card reveal"><h3>'+tabs[i].textContent+'</h3><p>'+notes[i]+'</p><b>'+(i?'From USD ':'Cake calculator · USD ')+price+'</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(i?'':'<a href="#work">Explore web projects</a>')+'<button class="ask cta">Start a project</button></div>'
+function requestDesign(index=0){
+ service=index
+ brief.service.selectedIndex=index
+ const [title,price,time,,scope]=catalog[index]
+ q('#selection').textContent=title+' · From $'+price+' USD'
+ q('#scope').textContent=scope+' Estimated work time is '+time+' after we receive your materials.'
+ q('#receipt').hidden=brief.hidden=true;q('#intro').hidden=false;modal.showModal()
 }
-tabs.forEach((b,i)=>b.onclick=()=>offer(i))
-function requestDesign(){brief.service.selectedIndex=service;q('#receipt').hidden=brief.hidden=true;q('#intro').hidden=false;modal.showModal()}
-document.addEventListener('click',e=>{if(e.target.closest('.ask'))requestDesign()})
+document.addEventListener('click',e=>{const button=e.target.closest('.ask');if(button)requestDesign(Number(button.dataset.index||0))})
 q('.close').onclick=()=>modal.close()
 q('#go').onclick=()=>{brief.hidden=false;q('#intro').hidden=true;brief.email.focus()}
 let invite=q('#invite'),initial=invite.textContent
@@ -206,3 +221,4 @@ all('form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const btn=f.query
 offer(0);show()
 if(new URLSearchParams(location.search).get('brief')==='cake'){brief.brief.value='I’m interested in the $49 cake calculator for my menu. ';requestDesign()}
 </script></body></html>
+

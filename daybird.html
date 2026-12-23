@@ -18,7 +18,7 @@ async function api(b){
  if(!b)return
  if(b.action==='order'){
  if(!b.name.trim()||!b.sum||b.cart.some((n,i)=>n>s.stock[i]))throw Error('Check your pickup name and quantities.')
- const o={...b,id:1001+s.orders.length,time:Date.now()+b.slot*60000,paid:false,history:[],status:b.method==='Counter'?'Received':'Awaiting payment'}
+ const o={...b,price:s.price.slice(),id:1001+s.orders.length,time:Date.now()+b.slot*60000,paid:false,history:[],status:b.method==='Counter'?'Received':'Awaiting payment'}
  s.stock=s.stock.map((n,i)=>n-b.cart[i]);s.orders.unshift(o)
  }else{
  const o=s.orders.find(x=>x.id===b.id)

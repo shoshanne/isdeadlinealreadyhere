@@ -109,9 +109,26 @@ footer.bar>*{color:inherit}footer.bar{font-size:13px}.colophon{font-size:10px}.n
 h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 }
 @media(max-width:390px){header.bar{gap:5px 15px;padding:9px 10px}header.bar>*{gap:10px}.bar .colophon{letter-spacing:0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#motion{font:13px Arial;min-height:42px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){footer.bar>div{gap:10px}#motion{font-size:12px}}
+@media(max-width:410px){footer .colophon{display:none}footer .folio{font-size:12px}footer .next{font-size:16px}}
+@media(max-width:350px){footer .folio{display:none}}
+.flap .paper{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.underleaf{position:absolute;inset:0 50% 0 0;z-index:3;pointer-events:none}
+.underleaf.right{inset:0 0 0 50%}
+.underleaf>.paper{position:absolute;inset:0}
+.live .paper>*{animation-duration:.78s}
+.live .paper:nth-child(2)>*{animation-delay:.22s}
+
 </style>
-<body><main>
+<body><script>
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let motionChoice
+try{motionChoice=localStorage.getItem('lilje.motion')}catch{}
+function setMotion(){document.documentElement.dataset.motion=motionChoice||(systemMotion.matches?'off':'on')}
+setMotion()
+</script><main>
 <header class="bar"><nav><a class="vol" href="#home">Lilje Studio</a><a href="#work">Portfolio</a><a href="#services">Services</a></nav><nav><a href="#how">How to order</a><a href="#mail">Newsletter & contact</a></nav></header>
 <section id="home" class="spread live"><div class="paper dark">
 <h1>Lilje<span>Studio</span></h1><p class="tag">Websites, presentations<br> &amp; stories for small businesses.</p>
@@ -144,20 +161,37 @@ h2{font-size:62px}.card{gap:16px}.vol{font-size:16px}
 <script>
 const offers=[['49','One menu with up to three sizes and three flavors','Editable prices, source files and a setup guide','One revision. Hosting, domain and installation excluded.'],['5.42','Up to six slides, redesigned','You supply the text and images','An editable presentation file','One round of revisions'],['4.07','A video script lasting 15 to 30 seconds','A storyboard, shot list and social caption','Filming and editing are excluded','One round of revisions']]
 const notes=['Custom websites and price calculators. Our bakery pilot lets guests estimate a cake before they inquire.','We shape your slides around the questions a potential sponsor will ask.','A short film begins on paper. We plan the scenes, words and camera shots for your shoot.']
-const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pages=all('.spread'),tabs=all('.tabs button'),modal=q('dialog'),brief=q('#order form'),mail=q('#mail form'),reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),pages=all('.spread'),tabs=all('.tabs button'),modal=q('dialog'),brief=q('#order form'),mail=q('#mail form'),reduce=()=>document.documentElement.dataset.motion==='off'
+function paintMotion(){
+ const button=q('#motion')
+ button.textContent=reduce()?'Motion off':'Motion on'
+ button.setAttribute('aria-pressed',String(!reduce()))
+}
+function refreshMotion(){
+ setMotion();paintMotion()
+ if(reduce()){all('.flap,.underleaf').forEach(n=>n.remove());document.getAnimations().forEach(a=>a.cancel())}
+}
+systemMotion.addEventListener('change',refreshMotion)
 let current=0,service=0
 const names=['Cover','Portfolio','Daybird','Cherryfold','Services','How to order','Letters & contact']
 function show(){
  const i=Math.max(0,pages.findIndex(el=>'#'+el.id===location.hash)),next=pages[i],old=pages[current],forward=i>current
- q('.flap')?.remove()
+ all('.flap,.underleaf').forEach(n=>n.remove())
+ pages.forEach(p=>p.getAnimations().forEach(a=>a.cancel()))
  old.classList.remove('live');next.classList.add('live')
- if(old!==next&&!reduce()&&innerWidth<=760)next.animate([{transform:"perspective(1100px) rotateY("+(forward?16:-16)+"deg)",opacity:.12,transformOrigin:forward?"left":"right"},{transform:"perspective(1100px) rotateY(0deg)",opacity:1}],{duration:510,easing:"ease-out"});if(old!==next&&!reduce()&&innerWidth>760){
+ if(old!==next&&!reduce()&&innerWidth<=760)next.animate([{transform:"perspective(1100px) rotateY("+(forward?16:-16)+"deg)",opacity:.12,transformOrigin:forward?"left":"right"},{transform:"perspective(1100px) rotateY(0deg)",opacity:1}],{duration:710,easing:"ease-out"});if(old!==next&&!reduce()&&innerWidth>760){
  const sheet=document.createElement('div');sheet.className='flap';sheet.inert=true;sheet.setAttribute('aria-hidden','true')
  for(const side of [(forward?old:next).lastElementChild,(forward?next:old).firstElementChild]){
  const copy=side.cloneNode(true);copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));sheet.append(copy)}
- q('main').append(sheet)
- const a=sheet.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg) skewY(-2deg)',offset:.48},{transform:'rotateY(-180deg)'}],{duration:820,direction:forward?'normal':'reverse',easing:'cubic-bezier(.58,.06,.22,1)',fill:'both'})
- a.onfinish=()=>sheet.remove()
+ const still=document.createElement('div')
+ still.className='underleaf'+(forward?'':' right')
+ still.inert=true;still.setAttribute('aria-hidden','true')
+ const leaf=(forward?old.firstElementChild:old.lastElementChild).cloneNode(true)
+ leaf.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))
+ still.append(leaf)
+ q('main').append(still,sheet)
+ const a=sheet.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg) skewY(-2deg)',offset:.48},{transform:'rotateY(-180deg)'}],{duration:1020,direction:forward?'normal':'reverse',easing:'cubic-bezier(.58,.06,.22,1)',fill:'both'})
+ a.onfinish=a.oncancel=()=>{sheet.remove();still.remove()}
  }
  current=i;document.title='Lilje Studio | '+names[i]
  const shades=Array.from(next.children).map(p=>p.classList.contains('dark')?'dim':'lit')
@@ -165,6 +199,14 @@ function show(){
  all('header a').forEach(a=>{if(a.hash==='#'+next.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  const f=q('footer');f.style.color=shades[1]==='dim'?'var(--ivory)':'var(--ink)'
  f.innerHTML='<div class="'+shades[0]+'">'+(i?'<a href="#'+pages[i-1].id+'">Previous</a><span class="folio">0'+(i+1)+' / 07</span>':'<span class="colophon">Portfolio &nbsp; / &nbsp; 2026</span>')+'</div><div class="'+shades[1]+'"><a class="next" href="#'+pages[(i+1)%pages.length].id+'">'+(i===0?'Open the book':i===6?'Back to cover':'Next page')+'</a></div>'
+ const motion=document.createElement('button')
+ motion.id='motion';motion.setAttribute('aria-label','Motion')
+ f.firstElementChild.append(motion);paintMotion()
+ motion.onclick=()=>{
+  motionChoice=reduce()?'on':'off'
+  try{localStorage.setItem('lilje.motion',motionChoice)}catch{}
+  refreshMotion()
+ }
  scrollTo(0,0)
 }
 function visit(i){if(!pages[i])return;history.pushState(null,'','#'+pages[i].id);show()}
@@ -188,7 +230,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.ask'))requestDesign(
 q('.close').onclick=()=>modal.close()
 q('#go').onclick=()=>{brief.hidden=false;q('#intro').hidden=true;brief.email.focus()}
 let invite=q('#invite'),initial=invite.textContent
-q('#toggle').onclick=e=>{invite.getAnimations().forEach(a=>a.cancel());if(!matchMedia('(prefers-reduced-motion: reduce)').matches)invite.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:330});let off=mail.dataset.route==='subscribe';mail.dataset.route=off?'unsubscribe':'subscribe';q('#mail form button').textContent=off?'Unsubscribe':'Subscribe';e.target.textContent=off?'Back to sign up':'Unsubscribe';invite.textContent=off?'Enter the email address you’d like to remove from our mailing list.':initial;q('#mail output').textContent=''}
+q('#toggle').onclick=e=>{invite.getAnimations().forEach(a=>a.cancel());if(!reduce())invite.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:330});let off=mail.dataset.route==='subscribe';mail.dataset.route=off?'unsubscribe':'subscribe';q('#mail form button').textContent=off?'Unsubscribe':'Subscribe';e.target.textContent=off?'Back to sign up':'Unsubscribe';invite.textContent=off?'Enter the email address you’d like to remove from our mailing list.':initial;q('#mail output').textContent=''}
 all('form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button'),out=f.querySelector('output'),route=f.dataset.route;btn.disabled=true;q('#toggle').disabled=true;out.textContent='Sending…';try{const res=await fetch('https://isdeadlinehere.coydulse256.chatgpt.site/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!res.ok||!(await res.json()).ok)throw Error();f.reset();out.textContent='';if(f===brief){f.hidden=true;q('#receipt').hidden=false}else out.textContent=route==='subscribe'?'You’re on the list. Thank you for joining us.':'If that address was on our list, it has been removed.'}catch{out.textContent='We couldn’t save your details. Check the form and try again.'}finally{btn.disabled=false;q('#toggle').disabled=false}})
 offer(0);show()
 if(new URLSearchParams(location.search).get('brief')==='cake'){brief.brief.value='I’m interested in the $49 cake calculator for my menu. ';requestDesign()}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cherryfold | A bakery sample by Lilje Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#421621;font:16px/1.5 Georgia,serif}header,main,footer{margin:auto;width:min(1080px,90%)}header,footer,.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0}header,footer,small,label,legend,button,select,input{font:15px/1.45 Arial,sans-serif}a{color:#85172c;text-underline-offset:4px}main{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;border-block:1px solid #cdafaa;padding:32px 0;animation:enter .55s both}img{width:100%;display:block;object-fit:cover;aspect-ratio:4/5}h1{font:italic clamp(46px,6vw,88px)/1 Georgia;letter-spacing:-.06em;color:#90182c;margin:10px 0}p{margin:12px 0 20px}small{letter-spacing:.12em;text-transform:uppercase;font-size:12px}fieldset{border:none;display:flex;padding:0;gap:8px;margin:0;min-width:0}legend{padding:0;margin-bottom:8px}fieldset label{flex:1;position:relative}input[type=radio]{position:absolute;opacity:0}label span{display:grid;text-align:center;cursor:pointer;padding:12px 0;background:#f4e8df;transition:.25s}input:checked+span{background:#90182c;color:white}input:focus-visible+span{outline:3px solid black;outline-offset:3px}select,input:not([type=radio]),textarea{color:inherit;background:transparent;border:1px solid #a8807a;padding:11px;width:100%;margin-top:5px}form>label{display:block;margin-top:14px}button{background:#90182c;color:white;cursor:pointer;border:none;border-radius:32px;padding:14px;width:100%;transition:.25s}button:hover{background:#661023;transform:translateY(-2px)}output{font-size:28px;color:#90182c}dialog{border:0;background:#fff9f2;color:inherit;width:min(450px,94vw);padding:25px}dialog[open]{animation:enter .35s both}dialog::backdrop{background:#30122088}textarea{font:18px/1.5 Georgia;min-height:185px;margin-bottom:12px}dialog button+button{background:transparent;color:#90182c}footer{flex-wrap:wrap} @keyframes enter{from{transform:translateY(14px);opacity:0}}@media(max-width:760px){main{display:block;padding:16px 0}img{aspect-ratio:2;object-position:50% 47%;margin-bottom:17px}header,footer{font-size:14px}fieldset label{font-size:14px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:leavePage .21s ease both}
+::view-transition-new(root){animation:arrivePage .44s .09s ease-out both}
+@keyframes leavePage{to{opacity:0}}
+@keyframes arrivePage{from{opacity:0}to{opacity:1}}
+body{animation:arrivePage .48s ease-out both}
+.leafpage.turn>*:nth-child(n),.right.flip>*:nth-child(n),#receipt:not([hidden]),dialog[open] form:not([hidden]),dialog[open] textarea{animation:arrivePage .58s .09s ease-out both}
+.leafpage.turn>*:nth-child(n+2),.right.flip>*:nth-child(n+2){animation-delay:.16s}
+.leafpage.turn>*:nth-child(n+3),.right.flip>*:nth-child(n+3){animation-delay:.22s}
+.sheet *{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<header><a href="./#work">← Lilje Studio</a>Web design sample</header>
+<main><img alt="Heart cake with buttercream piping and red cherries" src="./cherry.webp"><form>
+<small>Cherryfold · Sample menu</small><h1>The Sweetheart</h1><p>Choose a size and flavor to see a starting price. The bakery confirms your date and final quote.</p>
+<fieldset><legend>How many guests?</legend>
+<label><input type="radio" name="size" value="65"><span><b>Petite</b>4 to 6<br>$65</span></label>
+<label><input type="radio" name="size" value="90" checked><span><b>Classic</b>8 to 12<br>$90</span></label>
+<label><input type="radio" name="size" value="120"><span><b>Party</b>14 to 18<br>$120</span></label></fieldset>
+<label>Flavor<select name="flavor"><option value="0">Vanilla bean</option><option value="5">Dark cocoa (+ $5)</option><option value="10">Strawberry milk (+ $10)</option></select></label>
+<label>Inscription (optional)<input name="note" maxlength="60" placeholder="Make a wish"></label>
+<label>Preferred date (optional)<input name="day" type="date"></label>
+<div class="sum">Estimate before tax <output aria-live="polite">$90 USD</output></div>
+<button>Prepare my inquiry</button><p>Fictional bakery. No order or message will be sent.</p></form></main>
+<footer><a href="./#services">Explore Lilje’s services</a><a href="./?brief=cake#services">Request a calculator for your menu · $49 USD</a></footer>
+<dialog aria-labelledby="heading"><h2 id="heading">Your sample inquiry</h2><textarea readonly aria-label="Inquiry to copy"></textarea><button id="copy">Copy inquiry</button><button id="back">Back to menu</button></dialog>
+<script>
+const form=document.forms[0], f=form.elements, out=document.querySelector('output'), dialog=document.querySelector('dialog'), area=document.querySelector('textarea'),copy=document.querySelector('#copy')
+function update(){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)out.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:310});out.value='$'+(Number(f.size.value)+Number(f.flavor.value))+' USD'}
+const now=new Date(); f.day.min=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+form.oninput=update;window.onpageshow=update
+form.onsubmit=e=>{e.preventDefault();update();const size=form.querySelector(':checked + span b').textContent
+area.value='Hello! Could I order a '+size+' Sweetheart cake in '+f.flavor.selectedOptions[0].text.split(' (')[0]+(f.day.value?' for '+f.day.value:'')+'? '+(f.note.value.trim()?'Please write “'+f.note.value.trim()+'” on top. ':'')+'I saw an estimate of '+out.value+' before tax. Could you confirm the final price and availability?'
+copy.textContent='Copy inquiry';dialog.showModal()}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);copy.textContent='Copied'}catch{area.focus();area.select();copy.textContent='Select Copy on your device'}}
+document.querySelector('#back').onclick=()=>dialog.close()
+</script></html>

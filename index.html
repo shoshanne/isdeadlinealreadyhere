@@ -218,7 +218,7 @@ q('#go').onclick=()=>{brief.hidden=false;q('#intro').hidden=true;brief.email.foc
 let invite=q('#invite'),initial=invite.textContent
 q('#toggle').onclick=e=>{invite.getAnimations().forEach(a=>a.cancel());invite.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:330});let off=mail.dataset.route==='subscribe';mail.dataset.route=off?'unsubscribe':'subscribe';q('#mail form button').textContent=off?'Unsubscribe':'Subscribe';e.target.textContent=off?'Back to sign up':'Unsubscribe';invite.textContent=off?'Enter the email address you’d like to remove from our mailing list.':initial;q('#mail output').textContent=''}
 all('form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button'),out=f.querySelector('output'),route=f.dataset.route;btn.disabled=true;q('#toggle').disabled=true;out.textContent='Sending…';try{const res=await fetch('https://isdeadlinehere.coydulse256.chatgpt.site/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!res.ok||!(await res.json()).ok)throw Error();f.reset();out.textContent='';if(f===brief){f.hidden=true;q('#receipt').hidden=false}else out.textContent=route==='subscribe'?'You’re on the list. Thank you for joining us.':'If that address was on our list, it has been removed.'}catch{out.textContent='We couldn’t save your details. Check the form and try again.'}finally{btn.disabled=false;q('#toggle').disabled=false}})
-offer(0);show()
+show()
 if(new URLSearchParams(location.search).get('brief')==='cake'){brief.brief.value='I’m interested in the $49 cake calculator for my menu. ';requestDesign()}
 </script></body></html>
 

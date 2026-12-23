@@ -165,6 +165,16 @@ main.open{min-height:685px}
 #services .tab{font-size:clamp(13px,3.6cqw,17px)}
 }
 @media(max-width:390px){main.open{min-height:750px}}
+.leafpage{scroll-margin-block-start:360px}
+main.open #cover{transform:rotateY(-179deg)}
+@media(min-width:901px) and (max-height:680px){
+ header{height:98px;padding-block:0}header .brand{font-size:44px;top:5px}
+ main{width:min(95%,max(835px,129svh))}
+ #services .right .lead,#services .right li{font-size:15px;line-height:1.22}
+ #services .right .action{padding:8px 10px}
+ #services .right li{padding:.23cqw 0}
+ #services .right .sample{font-size:14px;margin-left:8px}
+}
 </style><body><header><nav><a href="#work">Portfolio</a><a href="#services">Services</a></nav><a class="brand" href="#home" aria-label="Lilje Studio">Lilje <span>Studio</span></a><nav><a href="#mail">Newsletter</a><button class="ask">Start a project</button></nav></header>
 <main><button id="cover" aria-label="Open the Lilje Studio portfolio" title="Open portfolio"><span class="labelInk" aria-hidden="true">Lilje<span>Studio</span></span><span class="year">2026</span><span class="foil"><strong>Selected<br>Works</strong><small>Open portfolio</small></span></button>
 <section class="leafpage" id="work" hidden><h2>Portfolio</h2><p>Websites and small tools for independent businesses.</p>
